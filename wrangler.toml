@@ -1,0 +1,17 @@
+name = "sealmind-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Free tier counters (hashed IP per UTC day). Create the namespace in the dashboard
+# (Storage & databases > KV) and put its id here, or bind it in the Worker's settings.
+[[kv_namespaces]]
+binding = "QUOTA"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+RELAY_ENABLED = "true"
+ACCESS_MODE = "closed"   # stays closed until written resale permission
+FREE_DAILY = "10"
+
+# Secrets (never in this file):
+#   TINFOIL_API_KEY  SESSION_SECRET  INVITE_CODE
