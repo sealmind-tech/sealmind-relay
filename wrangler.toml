@@ -2,16 +2,24 @@ name = "sealmind-relay"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
-# Free tier counters (hashed IP per UTC day). Create the namespace in the dashboard
-# (Storage & databases > KV) and put its id here, or bind it in the Worker's settings.
-[[kv_namespaces]]
-binding = "QUOTA"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+# D1 database for counters, credits and payments (tables are made on first use).
+# Create it in the dashboard (Storage & databases > D1) and bind it as DB.
+[[d1_databases]]
+binding = "DB"
+database_name = "sealmind-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Status checks and the proof log.
+[triggers]
+crons = ["*/30 * * * *"]
 
 [vars]
 RELAY_ENABLED = "true"
-ACCESS_MODE = "closed"   # stays closed until written resale permission
-FREE_DAILY = "10"
+ACCESS_MODE = "open"     # "closed" = invite code needed
+FREE_DAILY = "20"        # free messages per person per UTC day
+SPEND_CAP_USD = "2"      # free messages stop for everyone after this estimated spend per UTC day
+# TREASURY = ""          # receiving wallet for credits; payments are off while empty
+# TURNSTILE_SITEKEY = "" # public Turnstile site key
 
-# Secrets (never in this file):
-#   TINFOIL_API_KEY  SESSION_SECRET  INVITE_CODE
+# Secrets are never in this file. Set them in the dashboard as type Secret:
+#   NEAR_API_KEY  SESSION_SECRET  INVITE_CODE  TURNSTILE_SECRET
